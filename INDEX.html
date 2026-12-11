@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELITE DRIVE — Luxury Car Rental, Weddings &amp; Concierge | HAZEM AMR</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Cairo for Arabic RTL -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: 'var(--bg-obsidian)',
+            espresso: 'var(--bg-espresso)',
+            elevated: 'var(--bg-elevated)',
+            gold: 'var(--gold-primary)',
+            goldLight: 'var(--gold-light)',
+            goldDark: 'var(--gold-dark)',
+            cream: 'var(--cream-text)',
+            warmGray: 'var(--muted-text)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            arabic: ['"Cairo"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          borderColor: {
+            gold: 'var(--gold-border)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Dark Obsidian & Champagne Gold Theme (Default) */
+    :root,
+    html[data-theme="dark"] {
+      --bg-obsidian: #0c0a09;
+      --bg-espresso: #171411;
+      --bg-elevated: #1f1b17;
+      --bg-header: rgba(13, 11, 9, 0.72);
+      --bg-card-grad-start: rgba(25, 21, 18, 0.52);
+      --bg-card-grad-end: rgba(15, 13, 11, 0.60);
+      --bg-input-box: rgba(24, 20, 17, 0.50);
+      --bg-input-focus: rgba(38, 32, 26, 0.84);
+      --gold-primary: #c5a065;
+      --gold-light: #e0c18d;
+      --gold-dark: #9c7b43;
+      --gold-border: rgba(197, 160, 101, 0.32);
+      --cream-text: #f5f0e6;
+      --muted-text: #c2b8ab;
+      --hero-scrim-top: rgba(12, 10, 9, 0.06);
+      --hero-scrim-mid: rgba(12, 10, 9, 0.18);
+      --hero-scrim-bot: rgba(12, 10, 9, 0.72);
+    }
+
+    /* Warm Alabaster & Deep Bronze Editorial Light Mode */
+    html[data-theme="light"] {
+      --bg-obsidian: #f7f3eb;
+      --bg-espresso: #efe9dc;
+      --bg-elevated: #fbf8f2;
+      --bg-header: rgba(247, 243, 235, 0.76);
+      --bg-card-grad-start: rgba(255, 252, 246, 0.56);
+      --bg-card-grad-end: rgba(244, 237, 224, 0.64);
+      --bg-input-box: rgba(255, 253, 249, 0.54);
+      --bg-input-focus: rgba(255, 255, 255, 0.88);
+      --gold-primary: #8f682b;
+      --gold-light: #a67b36;
+      --gold-dark: #6f4f1d;
+      --gold-border: rgba(143, 104, 43, 0.34);
+      --cream-text: #1c1712;
+      --muted-text: #594f44;
+      --hero-scrim-top: rgba(247, 243, 235, 0.06);
+      --hero-scrim-mid: rgba(247, 243, 235, 0.18);
+      --hero-scrim-bot: rgba(247, 243, 235, 0.76);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--cream-text);
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 14px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .site-header {
+      background-color: var(--bg-header);
+    }
+
+    /* Semi-transparent glass panels so the luxury cabin & car show through */
+    .glass-panel {
+      background: linear-gradient(145deg, var(--bg-card-grad-start), var(--bg-card-grad-end));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.42);
+    }
+
+    .glass-input-box {
+      background: var(--bg-input-box);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 1px solid var(--gold-border);
+      transition: all 0.2s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .glass-panel {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+    }
+
+    .glass-input-box:focus-within,
+    .glass-input-box:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-input-focus);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #d6b478 0%, #c5a065 48%, #a88246 100%);
+      color: #14100c;
+      box-shadow: 0 4px 18px rgba(197, 160, 101, 0.28);
+      transition: all 0.22s ease;
+    }
+
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #e5c792 0%, #cfa96c 55%, #b38b4d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(197, 160, 101, 0.4);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    .hero-backdrop {
+      background-image:
+        linear-gradient(180deg,
+          var(--hero-scrim-top) 0%,
+          var(--hero-scrim-mid) 44%,
+          var(--hero-scrim-bot) 100%
+        ),
+        url('https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center 42%;
+    }
+
+    /* 3D Card Flip Mechanics */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .card-3d-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-3d-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-3d-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+    }
+
+    .card-3d-back {
+      transform: rotateY(180deg);
+    }
+
+    .fleet-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 101, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(197, 160, 101, 0.6);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold/30 selection:text-cream">
+
+  <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 site-header backdrop-blur-md border-b border-gold/20 transition-colors">
+    <div class="max-w-[1280px] mx-auto px-3.5 sm:px-6 h-[68px] flex items-center justify-between gap-2">
+
+      <!-- Left: Custom ED Monogram + ELITE DRIVE Brand -->
+      <a href="#hero" onclick="closeAllOverlays()" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-lg border border-gold/50 bg-espresso/85 flex items-center justify-center group-hover:border-gold transition">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M7 8H18M7 18H15.5M7 28H18M7 8V28" stroke="#c5a065" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 8H25.5C28.8 8 31 10.5 31 18C31 25.5 28.8 28 25.5 28H21V8Z" stroke="#e0c18d" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-serif text-base sm:text-lg tracking-[0.16em] text-gold font-semibold">ELITE DRIVE</div>
+          <div data-i18n="brandSub" class="text-[8.5px] sm:text-[9px] tracking-[0.14em] text-warmGray uppercase mt-0.5 truncate max-w-[165px] sm:max-w-none">
+            LUXURY CAR RENTAL, WEDDINGS &amp; CONCIERGE
+          </div>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-cream/85">
+        <a href="#fleet-section" onclick="closeAllOverlays()" data-i18n="navFleet" class="hover:text-gold transition">Our Fleet</a>
+        <a href="#fleet-section" onclick="closeAllOverlays(); filterFleet('wedding');" data-i18n="navWeddings" class="hover:text-gold transition">Weddings &amp; Zaffa</a>
+        <a href="#fleet-section" onclick="closeAllOverlays(); filterFleet('governorate');" data-i18n="navGov" class="hover:text-gold transition">Governorates</a>
+        <a href="#concierge-section" onclick="closeAllOverlays()" data-i18n="navConcierge" class="hover:text-gold transition">Self-Drive &amp; Safety</a>
+        <button type="button" onclick="toggleConciergeChat(true)" data-i18n="navChat" class="hover:text-gold transition cursor-pointer">Live Chat</button>
+      </nav>
+
+      <!-- Right: Theme Toggle, EN/AR Switcher, Instant Visa Button & Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Dark / Light Theme Toggle -->
+        <button
+          type="button"
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light or Dark Mode"
+          title="Switch Dark / Light Theme"
+          class="w-9 h-9 rounded-lg border border-gold/35 bg-espresso/80 hover:border-gold text-gold flex items-center justify-center transition cursor-pointer"
+        >
+          <!-- Sun icon (shown in Dark Mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in Light Mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- EN / AR Switcher -->
+        <button
+          type="button"
+          id="langToggleBtn"
+          onclick="toggleLanguage()"
+          class="h-9 px-2.5 rounded-lg border border-gold/35 bg-espresso/80 hover:border-gold text-cream text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
+            <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+            <path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"></path>
+          </svg>
+          <span id="langLabel">AR</span>
+        </button>
+
+        <!-- Instant Visa Reserve Trigger -->
+        <button
+          type="button"
+          onclick="openVisaCheckout()"
+          data-i18n="navCta"
+          class="hidden sm:inline-flex h-9 px-3.5 rounded-lg border border-gold/50 bg-espresso/85 hover:bg-gold hover:text-obsidian text-gold text-[11px] font-semibold tracking-[0.1em] uppercase items-center transition cursor-pointer"
+        >
+          VISA CHECKOUT
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden w-9 h-9 rounded-lg border border-gold/35 bg-espresso/80 hover:border-gold text-cream flex items-center justify-center transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-gold/20 bg-obsidian/95 backdrop-blur-lg px-4 py-3 space-y-2 text-sm">
+      <a href="#fleet-section" onclick="toggleMobileMenu(false); closeAllOverlays();" class="block py-1.5 text-cream hover:text-gold" data-i18n="navFleet">Our Fleet</a>
+      <a href="#fleet-section" onclick="toggleMobileMenu(false); closeAllOverlays(); filterFleet('wedding');" class="block py-1.5 text-cream hover:text-gold" data-i18n="navWeddings">Weddings &amp; Zaffa</a>
+      <a href="#fleet-section" onclick="toggleMobileMenu(false); closeAllOverlays(); filterFleet('governorate');" class="block py-1.5 text-cream hover:text-gold" data-i18n="navGov">Governorates</a>
+      <a href="#concierge-section" onclick="toggleMobileMenu(false); closeAllOverlays();" class="block py-1.5 text-cream hover:text-gold" data-i18n="navConcierge">Self-Drive &amp; Safety</a>
+      <div class="pt-2 flex gap-2">
+        <button type="button" onclick="toggleMobileMenu(false); openVisaCheckout();" class="flex-1 py-2 rounded-lg gold-btn text-xs font-bold uppercase tracking-wider cursor-pointer" data-i18n="navCta">
+          VISA CHECKOUT
+        </button>
+        <button type="button" onclick="toggleMobileMenu(false); toggleConciergeChat(true);" class="px-3.5 py-2 rounded-lg border border-gold/40 bg-espresso text-gold text-xs font-semibold cursor-pointer" data-i18n="navChat">
+          Live Chat
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-[96svh] pt-[150px] sm:pt-[175px] lg:pt-[105px] flex flex-col justify-between hero-backdrop">
+    <div class="max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 mt-auto pb-5 sm:pb-7 lg:pb-8">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-4 sm:gap-6">
+
+        <!-- LEFT: Headline, Mode Tabs & Booking Bar -->
+        <div class="flex-1 space-y-2.5 sm:space-y-3 max-w-3xl min-w-0">
+
+          <div class="inline-flex items-center px-2.5 py-0.5 rounded-full border border-gold/45 bg-obsidian/55 backdrop-blur-md">
+            <span data-i18n="heroBadge" class="text-[9.5px] font-semibold tracking-[0.15em] text-gold uppercase">
+              CAIRO • WEDDINGS • GOVERNORATES
+            </span>
+          </div>
+
+          <h1 data-i18n="heroTitle" style="font-size: clamp(1.85rem, 3.4vw, 3rem);" class="font-serif text-cream font-medium leading-[1.1] tracking-[-0.01em] drop-shadow">
+            Luxury Car Rental.<br/>
+            Weddings &amp; Governorates.
+          </h1>
+
+          <p data-i18n="heroSubtitle" class="text-cream/90 text-xs sm:text-sm max-w-lg leading-snug drop-shadow">
+            Self-drive or chauffeur in Cairo, floral wedding zaffas, and inter-governorate travel.
+          </p>
+
+          <!-- Semi-Transparent Glassmorphic Booking Bar -->
+          <div class="glass-panel rounded-2xl p-2.5 sm:p-3.5">
+
+            <!-- 3 Rental Mode Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              <button
+                type="button"
+                id="tab-cairo"
+                onclick="setRentalMode('cairo')"
+                class="mode-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer gold-btn"
+              >
+                <span data-i18n="tabCairo">Inside Cairo</span>
+              </button>
+              <button
+                type="button"
+                id="tab-wedding"
+                onclick="setRentalMode('wedding')"
+                class="mode-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold/30 bg-espresso/55 text-cream/85 hover:border-gold transition cursor-pointer"
+              >
+                <span data-i18n="tabWedding">Weddings &amp; Zaffa</span>
+              </button>
+              <button
+                type="button"
+                id="tab-governorate"
+                onclick="setRentalMode('governorate')"
+                class="mode-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold/30 bg-espresso/55 text-cream/85 hover:border-gold transition cursor-pointer"
+              >
+                <span data-i18n="tabGov">Governorate Travel</span>
+              </button>
+            </div>
+
+            <!-- Form Controls Grid -->
+            <form onsubmit="handleHeroReserve(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-stretch">
+
+              <!-- Service Mode Selector -->
+              <div class="glass-input-box rounded-xl px-3 py-2 lg:col-span-3">
+                <label for="serviceTypeSelect" data-i18n="lblServiceType" class="block text-[10px] text-warmGray mb-0.5">
+                  Service Mode:
+                </label>
+                <select
+                  id="serviceTypeSelect"
+                  onchange="syncBookingFromBar()"
+                  class="w-full bg-transparent text-cream text-xs font-medium focus:outline-none cursor-pointer"
+                >
+                  <option value="Self-Drive (150 km/day)" class="bg-espresso text-cream">Self-Drive (150 km/day)</option>
+                  <option value="Executive Chauffeur" class="bg-espresso text-cream">Executive Chauffeur</option>
+                  <option value="Wedding Zaffa (8h + Floral)" class="bg-espresso text-cream">Wedding Zaffa (8h + Floral)</option>
+                  <option value="Governorate Round-Trip" class="bg-espresso text-cream">Governorate Round-Trip</option>
+                </select>
+              </div>
+
+              <!-- Pickup Input -->
+              <div class="glass-input-box rounded-xl px-3 py-2 lg:col-span-3">
+                <label for="pickupInput" data-i18n="lblPickup" class="block text-[10px] text-warmGray mb-0.5">
+                  Pickup:
+                </label>
+                <input
+                  id="pickupInput"
+                  type="text"
+                  value="Zamalek / Cairo T4"
+                  oninput="syncBookingFromBar()"
+                  class="w-full bg-transparent text-cream text-xs font-medium focus:outline-none placeholder:text-warmGray/60"
+                />
+              </div>
+
+              <!-- Destination Input -->
+              <div class="glass-input-box rounded-xl px-3 py-2 lg:col-span-3">
+                <label for="destinationInput" data-i18n="lblDestination" class="block text-[10px] text-warmGray mb-0.5">
+                  Destination / Route:
+                </label>
+                <input
+                  id="destinationInput"
+                  type="text"
+                  value="Inside Greater Cairo"
+                  oninput="syncBookingFromBar()"
+                  class="w-full bg-transparent text-cream text-xs font-medium focus:outline-none placeholder:text-warmGray/60"
+                />
+              </div>
+
+              <!-- Date & Time -->
+              <div class="glass-input-box rounded-xl px-3 py-2 lg:col-span-2">
+                <label for="dateTimeInput" data-i18n="lblDateTime" class="block text-[10px] text-warmGray mb-0.5">
+                  Date &amp; Time
+                </label>
+                <input
+                  id="dateTimeInput"
+                  type="datetime-local"
+                  value="2026-12-12T18:00"
+                  onchange="syncBookingFromBar()"
+                  class="w-full bg-transparent text-cream text-[11px] font-medium focus:outline-none"
+                />
+              </div>
+
+              <!-- Reserve CTA Button -->
+              <button
+                type="submit"
+                data-i18n="btnReserveHero"
+                class="lg:col-span-1 min-h-[44px] px-3 rounded-xl gold-btn text-[11px] font-bold tracking-[0.08em] uppercase flex items-center justify-center cursor-pointer whitespace-nowrap"
+              >
+                BOOK
+              </button>
+            </form>
+
+            <!-- Compact Estimate & Quick Action Row -->
+            <div class="mt-2 pt-1.5 border-t border-gold/15 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-2 text-cream/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="heroEstimateText">Est. Rate: $850 / day • 150 km included</span>
+              </div>
+              <button
+                type="button"
+                onclick="openVehicleDetail(state.selectedVehicleId)"
+                class="text-gold hover:underline font-medium cursor-pointer"
+                data-i18n="customizeCarLink"
+              >
+                Car Details &amp; Add-ons →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Concierge Itinerary Card -->
+        <aside class="glass-panel rounded-2xl p-3.5 sm:p-4 w-full lg:w-[345px] shrink-0 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-gold/20 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-gold/15 border border-gold/35 flex items-center justify-center text-gold text-xs">✦</span>
+              <h2 data-i18n="itineraryHeader" class="text-[11px] font-bold tracking-[0.14em] text-gold uppercase">
+                CONCIERGE ITINERARY
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="openVehicleDetail(state.selectedVehicleId)"
+              data-i18n="editBtn"
+              class="text-[11px] text-gold hover:underline cursor-pointer"
+            >
+              Customize
+            </button>
+          </div>
+
+          <!-- Dispatch / Mode Row -->
+          <div class="space-y-0.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span data-i18n="itinDispatchLabel" class="text-[10px] font-semibold tracking-wider text-warmGray uppercase">DISPATCH MODE</span>
+              <span id="itinModeBadge" class="px-2 py-0.5 rounded bg-gold/15 border border-gold/30 text-gold text-[10px] font-semibold">Inside Cairo</span>
+            </div>
+            <p id="itinRouteSummary" class="text-cream/90 text-xs truncate">Zamalek / Cairo T4 → Inside Greater Cairo</p>
+          </div>
+
+          <!-- Assigned Vehicle Row -->
+          <div class="border-t border-gold/15 pt-2 space-y-0.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span data-i18n="itinVehicleLabel" class="text-[10px] font-semibold tracking-wider text-warmGray uppercase">VEHICLE ASSIGNED</span>
+              <button type="button" onclick="openVehicleDetail(state.selectedVehicleId)" class="text-[10px] text-gold hover:underline cursor-pointer" data-i18n="inspectBtn">Inspect →</button>
+            </div>
+            <p id="itinVehicleName" class="text-cream font-semibold">Rolls-Royce Phantom VIII</p>
+            <p id="itinServiceDetail" class="text-warmGray text-[11px]">Self-Drive (150 km/day) • $850/day</p>
+          </div>
+
+          <!-- Quick Amenity Toggles -->
+          <div class="border-t border-gold/15 pt-2 space-y-1.5">
+            <span data-i18n="itinAmenitiesLabel" class="block text-[10px] font-semibold tracking-wider text-warmGray uppercase">QUICK AMENITIES</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-amenity="Refreshments" onclick="toggleAmenity('Refreshments')" class="amenity-chip px-2.5 py-1 rounded-md text-[11px] border border-gold bg-gold/20 text-cream transition cursor-pointer">
+                ✓ Drinks
+              </button>
+              <button type="button" data-amenity="Chauffeur" onclick="toggleAmenity('Chauffeur')" class="amenity-chip px-2.5 py-1 rounded-md text-[11px] border border-gold/25 bg-espresso/60 text-warmGray hover:border-gold transition cursor-pointer">
+                + Chauffeur
+              </button>
+              <button type="button" data-amenity="Wedding Floral" onclick="toggleAmenity('Wedding Floral')" class="amenity-chip px-2.5 py-1 rounded-md text-[11px] border border-gold/25 bg-espresso/60 text-warmGray hover:border-gold transition cursor-pointer">
+                + Floral
+              </button>
+              <button type="button" data-amenity="Zero Deposit" onclick="toggleAmenity('Zero Deposit')" class="amenity-chip px-2.5 py-1 rounded-md text-[11px] border border-gold/25 bg-espresso/60 text-warmGray hover:border-gold transition cursor-pointer">
+                + Zero Deposit
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Footer Pill -->
+          <div class="pt-1">
+            <div class="w-full py-1.5 px-3 rounded-lg border border-gold/30 bg-espresso/65 text-center text-[10px] font-semibold tracking-[0.12em] text-gold uppercase">
+              <span data-i18n="itinStatusPill">FLEET READY • 24/7 CONCIERGE</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HIGHLIGHTS STRIP ==================== -->
+  <div class="border-y border-gold/20 bg-espresso/90 py-3 px-4">
+    <div class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-around gap-3 text-xs text-cream/90">
+      <div class="flex items-center gap-2">
+        <span class="text-gold">◆</span>
+        <span data-i18n="strip1">Self-Drive &amp; Chauffeur in Cairo</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-gold">◆</span>
+        <span data-i18n="strip2">Bespoke Wedding Zaffas &amp; Floral</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-gold">◆</span>
+        <span data-i18n="strip3">Sahel, Alexandria &amp; Red Sea Transfers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. FILTERABLE LUXURY FLEET GRID ==================== -->
+  <section id="fleet-section" class="py-12 sm:py-16 px-3.5 sm:px-6">
+    <div class="max-w-[1280px] mx-auto space-y-6">
+
+      <!-- Header & Filter Tabs + Search -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="fleetTag" class="text-[10px] font-bold tracking-[0.18em] text-gold uppercase">THE FLEET</span>
+          <h2 data-i18n="fleetHeading" class="font-serif text-2xl sm:text-4xl text-cream font-medium mt-0.5">
+            Flagship Rental Collection
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Category Filter Buttons -->
+          <button type="button" id="filter-all" onclick="filterFleet('all')" class="fleet-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold gold-btn cursor-pointer">
+            <span data-i18n="filterAll">All Cars</span>
+          </button>
+          <button type="button" id="filter-cairo" onclick="filterFleet('cairo')" class="fleet-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold/30 bg-espresso text-cream/85 hover:border-gold cursor-pointer">
+            <span data-i18n="filterCairo">Cairo</span>
+          </button>
+          <button type="button" id="filter-wedding" onclick="filterFleet('wedding')" class="fleet-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold/30 bg-espresso text-cream/85 hover:border-gold cursor-pointer">
+            <span data-i18n="filterWedding">Weddings</span>
+          </button>
+          <button type="button" id="filter-governorate" onclick="filterFleet('governorate')" class="fleet-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold/30 bg-espresso text-cream/85 hover:border-gold cursor-pointer">
+            <span data-i18n="filterGov">Governorates</span>
+          </button>
+
+          <!-- Search Input -->
+          <input
+            type="text"
+            id="fleetSearchInput"
+            oninput="renderFleetGrid()"
+            placeholder="Search car..."
+            class="h-8 px-3 rounded-lg border border-gold/30 bg-espresso text-cream text-xs focus:outline-none focus:border-gold w-36 sm:w-44"
+          />
+        </div>
+      </div>
+
+      <!-- Fleet Cards Container -->
+      <div id="fleetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SELF-DRIVE, WEDDINGS & SAFETY SECTION ==================== -->
+  <section id="concierge-section" class="py-10 sm:py-14 px-3.5 sm:px-6 border-t border-gold/15 bg-espresso/45">
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <div class="text-gold text-xs font-bold uppercase tracking-wider">01 • Cairo &amp; Self-Drive</div>
+        <h3 class="font-serif text-xl text-cream">Flexible Deposit &amp; Insurance</h3>
+        <p class="text-xs text-warmGray leading-relaxed">
+          Drive yourself across Cairo with 150 km/day included. Choose standard refundable deposit or zero-deposit full coverage.
+        </p>
+      </div>
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <div class="text-gold text-xs font-bold uppercase tracking-wider">02 • Weddings &amp; Zaffa</div>
+        <h3 class="font-serif text-xl text-cream">Floral Styling &amp; Convoys</h3>
+        <p class="text-xs text-warmGray leading-relaxed">
+          Dedicated wedding dispatch with fresh floral bouquets, silk ribbons, multi-stop routes, and escort SUV convoys.
+        </p>
+      </div>
+      <div class="glass-panel rounded-2xl p-5 space-y-2">
+        <div class="text-gold text-xs font-bold uppercase tracking-wider">03 • Governorate Travel</div>
+        <h3 class="font-serif text-xl text-cream">Direct Long-Distance Routes</h3>
+        <p class="text-xs text-warmGray leading-relaxed">
+          Transparent point-to-point rates to Alexandria, North Coast, Ain Sokhna, Sharm El Sheikh, and Hurghada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gold/20 bg-obsidian py-6 px-3.5 sm:px-6">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-warmGray">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-serif text-base tracking-[0.14em] text-gold font-semibold">ELITE DRIVE</span>
+        <span>•</span>
+        <span>Crafted by <strong class="text-cream font-semibold">HAZEM AMR</strong></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="toggleTheme()" class="hover:text-gold cursor-pointer">Theme</button>
+        <button type="button" onclick="toggleConciergeChat(true)" class="hover:text-gold cursor-pointer">Live Chat</button>
+        <button type="button" onclick="openVisaCheckout()" class="hover:text-gold cursor-pointer">Visa Checkout</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VEHICLE DETAIL MODAL ==================== -->
+  <div id="vehicleDetailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto my-4 glass-panel rounded-2xl p-4 sm:p-6 space-y-5 relative">
+
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between border-b border-gold/20 pb-3">
+        <div>
+          <span id="detailCategoryTag" class="text-[10px] font-bold tracking-[0.16em] text-gold uppercase">FLAGSHIP COLLECTION</span>
+          <h2 id="detailVehicleTitle" class="font-serif text-2xl sm:text-3xl text-cream font-medium">Rolls-Royce Phantom VIII</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeVehicleDetail()"
+          aria-label="Close Vehicle Details"
+          class="w-9 h-9 rounded-lg border border-gold/35 bg-espresso text-cream hover:border-gold flex items-center justify-center text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Gallery + Specs -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="rounded-xl overflow-hidden border border-gold/25 bg-espresso aspect-[16/10]">
+            <img id="detailMainImg" src="" alt="Vehicle angle" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/171411/c5a065?text=ELITE+DRIVE'" />
+          </div>
+
+          <!-- Angle Switcher Thumbnails -->
+          <div id="detailThumbs" class="grid grid-cols-3 gap-2"></div>
+
+          <!-- Key Specs -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="p-2.5 rounded-xl bg-espresso/75 border border-gold/20">
+              <div class="text-[10px] text-warmGray uppercase">Engine</div>
+              <div id="detailSpecEngine" class="text-xs font-semibold text-cream mt-0.5">6.75L V12</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso/75 border border-gold/20">
+              <div class="text-[10px] text-warmGray uppercase">Daily Quota</div>
+              <div id="detailSpecKm" class="text-xs font-semibold text-cream mt-0.5">150 km / day</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-espresso/75 border border-gold/20">
+              <div class="text-[10px] text-warmGray uppercase">Seating</div>
+              <div id="detailSpecSeats" class="text-xs font-semibold text-cream mt-0.5">4 VIP Seats</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Configurator (Days, Insurance/Deposit, Add-ons & Total) -->
+        <div class="lg:col-span-5 space-y-3.5 bg-espresso/65 border border-gold/25 rounded-2xl p-4">
+
+          <!-- Duration Stepper -->
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-cream">Rental Duration (Days)</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeDetailDays(-1)" class="w-7 h-7 rounded-md border border-gold/35 bg-obsidian text-gold font-bold cursor-pointer">−</button>
+              <span id="detailDaysValue" class="w-6 text-center text-sm font-bold text-cream">1</span>
+              <button type="button" onclick="changeDetailDays(1)" class="w-7 h-7 rounded-md border border-gold/35 bg-obsidian text-gold font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+
+          <!-- Insurance & Deposit Toggle -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-cream">Insurance &amp; Deposit</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="insDepositBtn"
+                onclick="setDetailInsurance('deposit')"
+                class="p-2 rounded-lg border border-gold bg-gold/15 text-left text-[11px] cursor-pointer"
+              >
+                <div class="font-semibold text-cream">Standard + Deposit</div>
+                <div class="text-warmGray text-[10px]">Refundable hold</div>
+              </button>
+              <button
+                type="button"
+                id="insZeroBtn"
+                onclick="setDetailInsurance('zero')"
+                class="p-2 rounded-lg border border-gold/25 bg-obsidian/60 text-left text-[11px] cursor-pointer"
+              >
+                <div class="font-semibold text-cream">Zero Deposit (+$90)</div>
+                <div class="text-warmGray text-[10px]">Full VIP waiver</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add-ons Checkboxes -->
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-cream">Bespoke Add-Ons</span>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-gold/20 bg-obsidian/50 text-xs cursor-pointer">
+              <span class="flex items-center gap-2">
+                <input type="checkbox" id="addonChauffeur" onchange="recalcDetailTotal()" class="accent-[#c5a065]" />
+                <span>Executive Chauffeur</span>
+              </span>
+              <span class="text-gold font-semibold">+$120/d</span>
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-gold/20 bg-obsidian/50 text-xs cursor-pointer">
+              <span class="flex items-center gap-2">
+                <input type="checkbox" id="addonFloral" onchange="recalcDetailTotal()" class="accent-[#c5a065]" />
+                <span>Wedding Floral &amp; Ribbon</span>
+              </span>
+              <span class="text-gold font-semibold">+$220</span>
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-lg border border-gold/20 bg-obsidian/50 text-xs cursor-pointer">
+              <span class="flex items-center gap-2">
+                <input type="checkbox" id="addonDelivery" onchange="recalcDetailTotal()" class="accent-[#c5a065]" />
+                <span>Doorstep / Airport Delivery</span>
+              </span>
+              <span class="text-gold font-semibold">+$65</span>
+            </label>
+          </div>
+
+          <!-- Live Price Summary -->
+          <div class="border-t border-gold/20 pt-3 flex items-baseline justify-between">
+            <span class="text-xs text-warmGray">Estimated Total</span>
+            <span id="detailTotalPrice" class="font-serif text-2xl text-gold font-bold">$850</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <button
+              type="button"
+              onclick="proceedDetailToVisa()"
+              class="w-full py-2.5 rounded-xl gold-btn text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              Proceed to Visa Checkout →
+            </button>
+            <button
+              type="button"
+              onclick="assignCurrentDetailToItinerary()"
+              class="w-full py-2 rounded-xl border border-gold/40 bg-obsidian/75 hover:border-gold text-cream text-xs font-semibold cursor-pointer"
+            >
+              Save to Concierge Itinerary
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== 3D VISA CHECKOUT & PASS MODAL ==================== -->
+  <div id="visaCheckoutModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto my-4 glass-panel rounded-2xl p-4 sm:p-6 space-y-5 relative">
+
+      <div class="flex items-center justify-between border-b border-gold/20 pb-3">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.16em] text-gold uppercase">ENCRYPTED SETTLEMENT</span>
+          <h2 class="font-serif text-2xl text-cream font-medium">3D Visa Infinite Checkout</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeVisaCheckout()"
+          aria-label="Close Visa Checkout"
+          class="w-9 h-9 rounded-lg border border-gold/35 bg-espresso text-cream hover:border-gold flex items-center justify-center text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="visaFormView" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+        <!-- Left: 3D Flippable Card + Summary -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="perspective-1200 h-[195px] w-full">
+            <div id="visaCard3D" class="card-3d-inner">
+              <!-- Front -->
+              <div class="card-3d-face p-5 flex flex-col justify-between border border-gold/50" style="background: linear-gradient(135deg, #251e17 0%, #120f0c 55%, #2e2316 100%);">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] tracking-[0.2em] text-gold uppercase font-semibold">ELITE INFINITE</span>
+                  <span id="cardNetworkBadge" class="font-serif italic text-xl font-bold text-goldLight">VISA</span>
+                </div>
+                <div id="previewCardNumber" class="font-mono text-base sm:text-lg tracking-[0.18em] text-cream">
+                  4532 •••• •••• 8840
+                </div>
+                <div class="flex items-end justify-between text-xs">
+                  <div>
+                    <div class="text-[9px] text-warmGray uppercase">Cardholder</div>
+                    <div id="previewCardHolder" class="text-cream font-medium tracking-wider uppercase">HAZEM AMR</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[9px] text-warmGray uppercase">Expires</div>
+                    <div id="previewCardExpiry" class="text-cream font-mono">09/29</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="card-3d-face card-3d-back flex flex-col justify-between overflow-hidden border border-gold/50" style="background: linear-gradient(135deg, #1b1612 0%, #0e0c0a 100%);">
+                <div class="w-full h-9 bg-black/80 mt-5"></div>
+                <div class="px-5">
+                  <div class="text-[9px] text-warmGray uppercase mb-1">Security Code (CVV)</div>
+                  <div class="bg-cream/90 text-obsidian font-mono text-right px-3 py-1.5 rounded text-sm font-bold tracking-widest">
+                    <span id="previewCardCvv">842</span>
+                  </div>
+                </div>
+                <div class="px-5 pb-4 flex items-center justify-between text-[10px] text-warmGray">
+                  <span>ELITE DRIVE • CAIRO</span>
+                  <span>CRAFTED BY HAZEM AMR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking & Promo Breakdown -->
+          <div class="p-3.5 rounded-xl bg-espresso/75 border border-gold/20 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-warmGray">Vehicle:</span>
+              <span id="checkoutVehicleLabel" class="text-cream font-semibold">Rolls-Royce Phantom VIII</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-warmGray">Promo Discount:</span>
+              <span id="checkoutDiscountLabel" class="text-emerald-400 font-semibold">$0</span>
+            </div>
+            <div class="flex justify-between pt-1.5 border-t border-gold/15 text-sm">
+              <span class="text-cream font-semibold">Total Due:</span>
+              <span id="checkoutTotalLabel" class="text-gold font-bold font-serif text-xl">$850</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Card Inputs -->
+        <form onsubmit="submitVisaPayment(event)" class="md:col-span-6 space-y-3">
+          <div>
+            <label for="cardHolderInput" class="block text-[11px] text-warmGray mb-1">Cardholder Name</label>
+            <input
+              id="cardHolderInput"
+              type="text"
+              value="HAZEM AMR"
+              oninput="update3DCardPreview()"
+              required
+              class="w-full px-3 py-2 rounded-lg bg-espresso border border-gold/30 text-cream text-xs focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="cardNumberInput" class="block text-[11px] text-warmGray mb-1">Card Number</label>
+            <input
+              id="cardNumberInput"
+              type="text"
+              inputmode="numeric"
+              maxlength="19"
+              value="4532 8910 2204 8840"
+              oninput="formatAndPreviewCardNumber()"
+              required
+              class="w-full px-3 py-2 rounded-lg bg-espresso border border-gold/30 text-cream font-mono text-xs focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="cardExpiryInput" class="block text-[11px] text-warmGray mb-1">Expiry (MM/YY)</label>
+              <input
+                id="cardExpiryInput"
+                type="text"
+                maxlength="5"
+                value="09/29"
+                oninput="update3DCardPreview()"
+                required
+                class="w-full px-3 py-2 rounded-lg bg-espresso border border-gold/30 text-cream font-mono text-xs focus:outline-none focus:border-gold"
+              />
+            </div>
+            <div>
+              <label for="cardCvvInput" class="block text-[11px] text-warmGray mb-1">CVV</label>
+              <input
+                id="cardCvvInput"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                value="842"
+                onfocus="flip3DCard(true)"
+                onblur="flip3DCard(false)"
+                oninput="update3DCardPreview()"
+                required
+                class="w-full px-3 py-2 rounded-lg bg-espresso border border-gold/30 text-cream font-mono text-xs focus:outline-none focus:border-gold"
+              />
+            </div>
+          </div>
+
+          <!-- Promo Code Row -->
+          <div>
+            <label for="promoCodeInput" class="block text-[11px] text-warmGray mb-1">Promo Code (Try <span class="text-gold">ELITE10</span>)</label>
+            <div class="flex gap-2">
+              <input
+                id="promoCodeInput"
+                type="text"
+                placeholder="ELITE10"
+                class="flex-1 px-3 py-2 rounded-lg bg-espresso border border-gold/30 text-cream uppercase text-xs focus:outline-none focus:border-gold"
+              />
+              <button
+                type="button"
+                onclick="applyPromoCode()"
+                class="px-3.5 py-2 rounded-lg border border-gold/45 bg-espresso hover:border-gold text-gold text-xs font-semibold cursor-pointer"
+              >
+                Apply
+              </button>
+            </div>
+            <p id="promoFeedback" class="text-[11px] text-emerald-400 mt-1 hidden"></p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl gold-btn text-xs font-bold uppercase tracking-wider cursor-pointer mt-1"
+          >
+            Authorize &amp; Confirm Booking →
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation Pass View -->
+      <div id="visaSuccessView" class="hidden text-center py-4 space-y-4 max-w-md mx-auto">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 flex items-center justify-center mx-auto text-xl font-bold">
+          ✓
+        </div>
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.18em] text-gold uppercase">CONFIRMED DIGITAL PASS</span>
+          <h3 class="font-serif text-2xl text-cream mt-0.5">Reservation Confirmed</h3>
+        </div>
+        <div class="p-4 rounded-xl bg-espresso border border-gold/30 text-left space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-warmGray">Pass ID:</span><span id="passRefCode" class="text-gold font-mono font-bold">ED-88492</span></div>
+          <div class="flex justify-between"><span class="text-warmGray">Guest:</span><span id="passGuestName" class="text-cream font-semibold">HAZEM AMR</span></div>
+          <div class="flex justify-between"><span class="text-warmGray">Vehicle:</span><span id="passCarName" class="text-cream font-semibold">Rolls-Royce Phantom VIII</span></div>
+          <div class="flex justify-between"><span class="text-warmGray">Paid Total:</span><span id="passTotalPaid" class="text-gold font-bold">$850</span></div>
+          <div class="flex justify-between pt-1.5 border-t border-gold/15"><span class="text-warmGray">Platform Architect:</span><span class="text-gold font-semibold">HAZEM AMR</span></div>
+        </div>
+        <button
+          type="button"
+          onclick="closeVisaCheckout()"
+          class="w-full py-2.5 rounded-xl gold-btn text-xs font-bold uppercase tracking-wider cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING LIVE CONCIERGE CHAT DRAWER ==================== -->
+  <div id="conciergeChatDrawer" class="fixed bottom-16 right-3 sm:right-6 z-40 hidden w-[calc(100vw-1.5rem)] max-w-[360px] glass-panel rounded-2xl overflow-hidden shadow-2xl">
+    <div class="px-4 py-3 bg-espresso/90 border-b border-gold/25 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <div>
+          <div class="text-xs font-bold text-cream">ELITE Concierge</div>
+          <div class="text-[10px] text-gold">Cairo • Zaffas • Governorates</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleConciergeChat(false)" class="text-warmGray hover:text-cream text-sm font-bold cursor-pointer">✕</button>
+    </div>
+
+    <div id="chatMessages" class="p-3.5 h-60 overflow-y-auto space-y-2.5 text-xs">
+      <div class="p-2.5 rounded-xl bg-espresso/85 border border-gold/20 text-cream/95 leading-relaxed">
+        Welcome to <strong class="text-gold">ELITE DRIVE</strong> (by Hazem Amr). Need a self-drive car in Cairo, a wedding zaffa convoy, or a Sahel/Alexandria transfer?
+      </div>
+    </div>
+
+    <!-- Quick Reply Chips -->
+    <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+      <button type="button" onclick="sendQuickChat('Wedding Zaffa pricing?')" class="px-2.5 py-1 rounded-full border border-gold/30 bg-espresso/70 text-[10px] text-gold hover:border-gold cursor-pointer">
+        Wedding Zaffa
+      </button>
+      <button type="button" onclick="sendQuickChat('Self-drive deposit rules?')" class="px-2.5 py-1 rounded-full border border-gold/30 bg-espresso/70 text-[10px] text-gold hover:border-gold cursor-pointer">
+        Self-Drive Deposit
+      </button>
+      <button type="button" onclick="sendQuickChat('Sahel & Alex rates?')" class="px-2.5 py-1 rounded-full border border-gold/30 bg-espresso/70 text-[10px] text-gold hover:border-gold cursor-pointer">
+        Sahel &amp; Alex
+      </button>
+    </div>
+
+    <form onsubmit="handleChatSubmit(event)" class="p-2.5 border-t border-gold/20 bg-obsidian/80 flex gap-2">
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Ask concierge..."
+        class="flex-1 px-3 py-1.5 rounded-lg bg-espresso border border-gold/25 text-cream text-xs focus:outline-none focus:border-gold"
+      />
+      <button type="submit" class="px-3 py-1.5 rounded-lg gold-btn text-xs font-bold cursor-pointer">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <!-- Bottom-Right Floating Concierge Pill -->
+  <button
+    type="button"
+    onclick="toggleConciergeChat()"
+    class="fixed bottom-4 right-3 sm:right-6 z-40 h-11 px-4 rounded-full glass-panel border-gold/50 hover:border-gold text-cream text-xs font-semibold flex items-center gap-2 shadow-xl transition cursor-pointer"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span data-i18n="chatPillLabel">VIP Concierge Live</span>
+  </button>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-xl border border-gold/50 bg-espresso/95 text-cream text-xs font-medium shadow-2xl">
+    <span id="toastText">Updated</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Fleet Data Catalog
+    const FLEET_DATA = [
+      {
+        id: 'phantom-viii',
+        name: 'Rolls-Royce Phantom VIII',
+        nameAr: 'رولز رويس فانتوم 8',
+        category: ['cairo', 'wedding', 'governorate'],
+        categoryLabel: 'FLAGSHIP & WEDDING',
+        dailyRate: 850,
+        engine: '6.75L Twin-Turbo V12',
+        kmQuota: '150 km / day',
+        seats: '4 VIP Lounge Seats',
+        images: [
+          'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80'
+        ]
+      },
+      {
+        id: 'maybach-s680',
+        name: 'Mercedes-Maybach S680',
+        nameAr: 'مرسيدس مايباخ S680',
+        category: ['cairo', 'wedding', 'governorate'],
+        categoryLabel: 'EXECUTIVE & ZAFFA',
+        dailyRate: 620,
+        engine: '6.0L Biturbo V12',
+        kmQuota: '180 km / day',
+        seats: '4 Executive Seats',
+        images: [
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80'
+        ]
+      },
+      {
+        id: 'bentayga-ewb',
+        name: 'Bentley Bentayga EWB',
+        nameAr: 'بنتلي بنتايجا EWB',
+        category: ['cairo', 'governorate'],
+        categoryLabel: 'GRAND TOURER SUV',
+        dailyRate: 580,
+        engine: '4.0L Twin-Turbo V8',
+        kmQuota: '200 km / day',
+        seats: '5 Luxury Seats',
+        images: [
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80'
+        ]
+      },
+      {
+        id: 'g63-convoy',
+        name: 'Mercedes-AMG G63',
+        nameAr: 'مرسيدس AMG G63',
+        category: ['cairo', 'wedding', 'governorate'],
+        categoryLabel: 'CONVOY & COAST SUV',
+        dailyRate: 510,
+        engine: '4.0L Handcrafted V8',
+        kmQuota: '200 km / day',
+        seats: '5 Performance Seats',
+        images: [
+          'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80'
+        ]
+      },
+      {
+        id: 'range-rover-sv',
+        name: 'Range Rover SV Autobiography',
+        nameAr: 'رينج روفر SV أوتوبيوجرافي',
+        category: ['cairo', 'governorate'],
+        categoryLabel: 'SAHEL & DESERT FLAGSHIP',
+        dailyRate: 460,
+        engine: '4.4L Twin-Turbo V8',
+        kmQuota: '220 km / day',
+        seats: '5 Executive Seats',
+        images: [
+          'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=80'
+        ]
+      },
+      {
+        id: 'porsche-911-turbo',
+        name: 'Porsche 911 Turbo S',
+        nameAr: 'بورشه 911 تيربو S',
+        category: ['cairo', 'governorate'],
+        categoryLabel: 'SELF-DRIVE SPORTS',
+        dailyRate: 490,
+        engine: '3.7L Twin-Turbo Flat-6',
+        kmQuota: '160 km / day',
+        seats: '2+2 Sport Seats',
+        images: [
+          'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80'
+        ]
+      }
+    ];
+
+    // Centralized Application State
+    const state = {
+      lang: 'en',
+      theme: 'dark',
+      rentalMode: 'cairo', // 'cairo' | 'wedding' | 'governorate'
+      fleetFilter: 'all',
+      selectedVehicleId: 'phantom-viii',
+      detailModalVehicleId: 'phantom-viii',
+      detailDays: 1,
+      detailInsurance: 'deposit', // 'deposit' | 'zero'
+      amenities: new Set(['Refreshments']),
+      checkoutTotal: 850,
+      discountAmount: 0
+    };
+
+    const I18N = {
+      en: {
+        brandSub: 'LUXURY CAR RENTAL, WEDDINGS & CONCIERGE',
+        navFleet: 'Our Fleet',
+        navWeddings: 'Weddings & Zaffa',
+        navGov: 'Governorates',
+        navConcierge: 'Self-Drive & Safety',
+        navChat: 'Live Chat',
+        navCta: 'VISA CHECKOUT',
+        heroBadge: 'CAIRO • WEDDINGS • GOVERNORATES',
+        heroTitle: 'Luxury Car Rental.<br/>Weddings &amp; Governorates.',
+        heroSubtitle: 'Self-drive or chauffeur in Cairo, floral wedding zaffas, and inter-governorate travel.',
+        tabCairo: 'Inside Cairo',
+        tabWedding: 'Weddings & Zaffa',
+        tabGov: 'Governorate Travel',
+        lblServiceType: 'Service Mode:',
+        lblPickup: 'Pickup:',
+        lblDestination: 'Destination / Route:',
+        lblDateTime: 'Date & Time',
+        btnReserveHero: 'BOOK',
+        customizeCarLink: 'Car Details & Add-ons →',
+        itineraryHeader: 'CONCIERGE ITINERARY',
+        editBtn: 'Customize',
+        itinDispatchLabel: 'DISPATCH MODE',
+        itinVehicleLabel: 'VEHICLE ASSIGNED',
+        inspectBtn: 'Inspect →',
+        itinAmenitiesLabel: 'QUICK AMENITIES',
+        itinStatusPill: 'FLEET READY • 24/7 CONCIERGE',
+        strip1: 'Self-Drive & Chauffeur in Cairo',
+        strip2: 'Bespoke Wedding Zaffas & Floral',
+        strip3: 'Sahel, Alexandria & Red Sea Transfers',
+        fleetTag: 'THE FLEET',
+        fleetHeading: 'Flagship Rental Collection',
+        filterAll: 'All Cars',
+        filterCairo: 'Cairo',
+        filterWedding: 'Weddings',
+        filterGov: 'Governorates',
+        chatPillLabel: 'VIP Concierge Live'
+      },
+      ar: {
+        brandSub: 'تأجير سيارات فاخرة • أفراح وزفات • محافظات • HAZEM AMR',
+        navFleet: 'الأسطول',
+        navWeddings: 'أفراح وزفات',
+        navGov: 'المحافظات',
+        navConcierge: 'بدون سائق والتأمين',
+        navChat: 'شات مباشر',
+        navCta: 'دفع بالفيزا',
+        heroBadge: 'القاهرة • أفراح وزفات • محافظات',
+        heroTitle: 'تأجير سيارات فاخرة.<br/>زفات ومحافظات.',
+        heroSubtitle: 'قيادة ذاتية أو بسائق في القاهرة، زفات أفراح، وسفر للمحافظات.',
+        tabCairo: 'جوه القاهرة',
+        tabWedding: 'أفراح وزفات',
+        tabGov: 'سفر محافظات',
+        lblServiceType: 'نظام التأجير:',
+        lblPickup: 'الاستلام:',
+        lblDestination: 'الوجهة / المسار:',
+        lblDateTime: 'التاريخ والوقت',
+        btnReserveHero: 'احجز',
+        customizeCarLink: 'تفاصيل السيارة والإضافات ←',
+        itineraryHeader: 'ملخص الحجز والكونسيرج',
+        editBtn: 'تخصيص',
+        itinDispatchLabel: 'وضع الحجز',
+        itinVehicleLabel: 'السيارة المختارة',
+        inspectBtn: 'تفاصيل ←',
+        itinAmenitiesLabel: 'تجهيزات سريعة',
+        itinStatusPill: 'الأسطول جاهز • خدمة ٢٤/٧',
+        strip1: 'قيادة ذاتية أو بسائق في القاهرة',
+        strip2: 'زفات أفراح وتزيين ورد طبيعي',
+        strip3: 'الساحل الشمالي، إسكندرية والبحر الأحمر',
+        fleetTag: 'معرض السيارات',
+        fleetHeading: 'الأسطول الفاخر',
+        filterAll: 'الكل',
+        filterCairo: 'القاهرة',
+        filterWedding: 'الأفراح',
+        filterGov: 'المحافظات',
+        chatPillLabel: 'كونسيرج VIP مباشر'
+      }
+    };
+
+    function getVehicleById(id) {
+      return FLEET_DATA.find((v) => v.id === id) || FLEET_DATA[0];
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      text.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      if (sunIcon && moonIcon) {
+        if (state.theme === 'dark') {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        }
+      }
+      showToast(state.theme === 'dark' ? 'Dark Obsidian Mode Active' : 'Warm Alabaster Light Mode Active');
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      const langLabel = document.getElementById('langLabel');
+      if (langLabel) langLabel.textContent = isAr ? 'EN' : 'AR';
+
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      renderFleetGrid();
+      syncBookingFromBar();
+      showToast(isAr ? 'تم التبديل إلى العربية' : 'Switched to English');
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+    }
+
+    function closeAllOverlays() {
+      closeVehicleDetail();
+      closeVisaCheckout();
+      toggleConciergeChat(false);
+      toggleMobileMenu(false);
+    }
+
+    function setRentalMode(mode) {
+      state.rentalMode = mode;
+
+      document.querySelectorAll('.mode-tab').forEach((btn) => {
+        btn.classList.remove('gold-btn');
+        btn.classList.add('border', 'border-gold/30', 'bg-espresso/55', 'text-cream/85');
+      });
+
+      const activeTab = document.getElementById(`tab-${mode}`);
+      if (activeTab) {
+        activeTab.classList.remove('border', 'border-gold/30', 'bg-espresso/55', 'text-cream/85');
+        activeTab.classList.add('gold-btn');
+      }
+
+      const serviceSelect = document.getElementById('serviceTypeSelect');
+      const pickupInput = document.getElementById('pickupInput');
+      const destInput = document.getElementById('destinationInput');
+
+      if (mode === 'cairo') {
+        if (serviceSelect) serviceSelect.value = 'Self-Drive (150 km/day)';
+        if (pickupInput) pickupInput.value = 'Zamalek / Cairo T4';
+        if (destInput) destInput.value = 'Inside Greater Cairo';
+      } else if (mode === 'wedding') {
+        if (serviceSelect) serviceSelect.value = 'Wedding Zaffa (8h + Floral)';
+        if (pickupInput) pickupInput.value = 'Sheikh Zayed / Bride Residence';
+        if (destInput) destInput.value = 'Salon → Session → Nile Hotel';
+        state.amenities.add('Wedding Floral');
+        state.amenities.add('Chauffeur');
+      } else if (mode === 'governorate') {
+        if (serviceSelect) serviceSelect.value = 'Governorate Round-Trip';
+        if (pickupInput) pickupInput.value = 'New Cairo / Fifth Settlement';
+        if (destInput) destInput.value = 'North Coast (El Alamein)';
+      }
+
+      renderAmenityChips();
+      syncBookingFromBar();
+    }
+
+    function syncBookingFromBar() {
+      const car = getVehicleById(state.selectedVehicleId);
+      const serviceVal = document.getElementById('serviceTypeSelect')?.value || 'Self-Drive (150 km/day)';
+      const pickupVal = document.getElementById('pickupInput')?.value || 'Zamalek';
+      const destVal = document.getElementById('destinationInput')?.value || 'Greater Cairo';
+
+      let modeLabel = 'Inside Cairo';
+      let estPrice = car.dailyRate;
+      let hintText = `Est. $${estPrice}/day • ${car.kmQuota} • Zero-deposit option`;
+
+      if (state.rentalMode === 'wedding') {
+        modeLabel = 'Weddings & Zaffa';
+        estPrice = car.dailyRate + 220;
+        hintText = `Zaffa Package Est. $${estPrice} • Floral styling & escort convoy available`;
+      } else if (state.rentalMode === 'governorate') {
+        modeLabel = 'Governorate Travel';
+        estPrice = car.dailyRate + 140;
+        hintText = `Inter-Governorate Est. $${estPrice} • Highway tolls & direct dispatch`;
+      }
+
+      state.checkoutTotal = estPrice;
+
+      const heroEstimate = document.getElementById('heroEstimateText');
+      if (heroEstimate) heroEstimate.textContent = hintText;
+
+      const itinModeBadge = document.getElementById('itinModeBadge');
+      const itinRouteSummary = document.getElementById('itinRouteSummary');
+      const itinVehicleName = document.getElementById('itinVehicleName');
+      const itinServiceDetail = document.getElementById('itinServiceDetail');
+
+      if (itinModeBadge) itinModeBadge.textContent = modeLabel;
+      if (itinRouteSummary) itinRouteSummary.textContent = `${pickupVal} → ${destVal}`;
+      if (itinVehicleName) itinVehicleName.textContent = state.lang === 'ar' ? car.nameAr : car.name;
+      if (itinServiceDetail) itinServiceDetail.textContent = `${serviceVal} • Est. $${estPrice}`;
+    }
+
+    function handleHeroReserve(event) {
+      event.preventDefault();
+      syncBookingFromBar();
+      openVisaCheckout();
+    }
+
+    function toggleAmenity(amenityName) {
+      if (state.amenities.has(amenityName)) {
+        state.amenities.delete(amenityName);
+      } else {
+        state.amenities.add(amenityName);
+      }
+      renderAmenityChips();
+      showToast(`${amenityName} updated`);
+    }
+
+    function renderAmenityChips() {
+      document.querySelectorAll('.amenity-chip').forEach((chip) => {
+        const name = chip.getAttribute('data-amenity');
+        const active = state.amenities.has(name);
+        if (active) {
+          chip.classList.remove('border-gold/25', 'bg-espresso/60', 'text-warmGray');
+          chip.classList.add('border-gold', 'bg-gold/20', 'text-cream');
+          chip.textContent = `✓ ${name}`;
+        } else {
+          chip.classList.remove('border-gold', 'bg-gold/20', 'text-cream');
+          chip.classList.add('border-gold/25', 'bg-espresso/60', 'text-warmGray');
+          chip.textContent = `+ ${name}`;
+        }
+      });
+    }
+
+    function filterFleet(category) {
+      state.fleetFilter = category;
+      document.querySelectorAll('.fleet-filter-btn').forEach((btn) => {
+        btn.classList.remove('gold-btn');
+        btn.classList.add('border', 'border-gold/30', 'bg-espresso', 'text-cream/85');
+      });
+      const activeBtn = document.getElementById(`filter-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border', 'border-gold/30', 'bg-espresso', 'text-cream/85');
+        activeBtn.classList.add('gold-btn');
+      }
+      renderFleetGrid();
+    }
+
+    function renderFleetGrid() {
+      const grid = document.getElementById('fleetGrid');
+      if (!grid) return;
+
+      const query = (document.getElementById('fleetSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = FLEET_DATA.filter((car) => {
+        const matchesCat = state.fleetFilter === 'all' || car.category.includes(state.fleetFilter);
+        const matchesQuery = !query ||
+          car.name.toLowerCase().includes(query) ||
+          car.nameAr.includes(query) ||
+          car.categoryLabel.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-warmGray text-sm">No matching vehicles found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((car) => {
+        const displayName = state.lang === 'ar' ? car.nameAr : car.name;
+        const isSelected = state.selectedVehicleId === car.id;
+        return `
+          <article class="fleet-card glass-panel rounded-2xl overflow-hidden flex flex-col justify-between ${isSelected ? 'ring-1 ring-gold' : ''}">
+            <div>
+              <div class="relative h-44 sm:h-48 overflow-hidden bg-espresso cursor-pointer" onclick="openVehicleDetail('${car.id}')">
+                <img
+                  src="${car.images[0]}"
+                  alt="${displayName}"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                  onerror="this.src='https://placehold.co/600x400/171411/c5a065?text=ELITE+DRIVE'"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-gold/35 text-[9.5px] font-semibold tracking-wider text-gold uppercase">
+                  ${car.categoryLabel}
+                </span>
+              </div>
+              <div class="p-4 space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-xl text-cream font-medium leading-snug">${displayName}</h3>
+                  <span class="text-gold font-bold text-sm shrink-0">$${car.dailyRate}<span class="text-[10px] text-warmGray font-normal">/d</span></span>
+                </div>
+                <p class="text-xs text-warmGray">${car.engine} • ${car.kmQuota}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+              <button
+                type="button"
+                onclick="openVehicleDetail('${car.id}')"
+                class="flex-1 py-2 rounded-xl border border-gold/40 bg-espresso/75 hover:border-gold text-cream text-xs font-semibold transition cursor-pointer"
+              >
+                Details &amp; Specs
+              </button>
+              <button
+                type="button"
+                onclick="quickBookVehicle('${car.id}')"
+                class="px-3.5 py-2 rounded-xl gold-btn text-xs font-bold cursor-pointer"
+              >
+                Select
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function quickBookVehicle(vehicleId) {
+      state.selectedVehicleId = vehicleId;
+      const car = getVehicleById(vehicleId);
+      syncBookingFromBar();
+      renderFleetGrid();
+      showToast(`${car.name} assigned to itinerary`);
+    }
+
+    function openVehicleDetail(vehicleId) {
+      const car = getVehicleById(vehicleId || state.selectedVehicleId);
+      state.detailModalVehicleId = car.id;
+      state.detailDays = 1;
+      state.detailInsurance = 'deposit';
+
+      const modal = document.getElementById('vehicleDetailModal');
+      if (!modal) return;
+
+      document.getElementById('detailCategoryTag').textContent = car.categoryLabel;
+      document.getElementById('detailVehicleTitle').textContent = state.lang === 'ar' ? car.nameAr : car.name;
+      document.getElementById('detailSpecEngine').textContent = car.engine;
+      document.getElementById('detailSpecKm').textContent = car.kmQuota;
+      document.getElementById('detailSpecSeats').textContent = car.seats;
+      document.getElementById('detailDaysValue').textContent = '1';
+
+      document.getElementById('addonChauffeur').checked = state.amenities.has('Chauffeur');
+      document.getElementById('addonFloral').checked = state.amenities.has('Wedding Floral') || state.rentalMode === 'wedding';
+      document.getElementById('addonDelivery').checked = false;
+
+      setDetailInsurance('deposit', false);
+      switchDetailAngle(0);
+      recalcDetailTotal();
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeVehicleDetail() {
+      const modal = document.getElementById('vehicleDetailModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function switchDetailAngle(index) {
+      const car = getVehicleById(state.detailModalVehicleId);
+      const safeIdx = Math.max(0, Math.min(index, car.images.length - 1));
+      const mainImg = document.getElementById('detailMainImg');
+      if (mainImg) {
+        mainImg.src = car.images[safeIdx];
+      }
+
+      const thumbs = document.getElementById('detailThumbs');
+      if (thumbs) {
+        const labels = ['Exterior', 'Cabin', 'Profile'];
+        thumbs.innerHTML = car.images.map((imgUrl, idx) => `
+          <button
+            type="button"
+            onclick="switchDetailAngle(${idx})"
+            class="h-14 rounded-lg overflow-hidden border ${idx === safeIdx ? 'border-gold ring-1 ring-gold' : 'border-gold/25 opacity-75 hover:opacity-100'} relative cursor-pointer transition"
+          >
+            <img src="${imgUrl}" alt="${labels[idx] || 'Angle'}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x160/171411/c5a065?text=View'" />
+            <span class="absolute bottom-0.5 left-1.5 text-[9px] font-semibold text-cream drop-shadow">${labels[idx] || ''}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function changeDetailDays(delta) {
+      state.detailDays = Math.max(1, Math.min(30, state.detailDays + delta));
+      const el = document.getElementById('detailDaysValue');
+      if (el) el.textContent = String(state.detailDays);
+      recalcDetailTotal();
+    }
+
+    function setDetailInsurance(type, recalc = true) {
+      state.detailInsurance = type;
+      const depBtn = document.getElementById('insDepositBtn');
+      const zeroBtn = document.getElementById('insZeroBtn');
+      if (depBtn && zeroBtn) {
+        if (type === 'deposit') {
+          depBtn.className = 'p-2 rounded-lg border border-gold bg-gold/15 text-left text-[11px] cursor-pointer';
+          zeroBtn.className = 'p-2 rounded-lg border border-gold/25 bg-obsidian/60 text-left text-[11px] cursor-pointer';
+        } else {
+          zeroBtn.className = 'p-2 rounded-lg border border-gold bg-gold/15 text-left text-[11px] cursor-pointer';
+          depBtn.className = 'p-2 rounded-lg border border-gold/25 bg-obsidian/60 text-left text-[11px] cursor-pointer';
+        }
+      }
+      if (recalc) recalcDetailTotal();
+    }
+
+    function recalcDetailTotal() {
+      const car = getVehicleById(state.detailModalVehicleId);
+      let total = car.dailyRate * state.detailDays;
+
+      if (state.detailInsurance === 'zero') total += 90;
+      if (document.getElementById('addonChauffeur')?.checked) total += 120 * state.detailDays;
+      if (document.getElementById('addonFloral')?.checked) total += 220;
+      if (document.getElementById('addonDelivery')?.checked) total += 65;
+
+      state.checkoutTotal = total;
+      const totalEl = document.getElementById('detailTotalPrice');
+      if (totalEl) totalEl.textContent = `$${total.toLocaleString()}`;
+    }
+
+    function assignCurrentDetailToItinerary() {
+      state.selectedVehicleId = state.detailModalVehicleId;
+      recalcDetailTotal();
+      syncBookingFromBar();
+      renderFleetGrid();
+      closeVehicleDetail();
+      showToast('Vehicle & add-ons saved to itinerary');
+    }
+
+    function proceedDetailToVisa() {
+      state.selectedVehicleId = state.detailModalVehicleId;
+      recalcDetailTotal();
+      syncBookingFromBar();
+      closeVehicleDetail();
+      openVisaCheckout();
+    }
+
+    function openVisaCheckout() {
+      const modal = document.getElementById('visaCheckoutModal');
+      if (!modal) return;
+
+      const car = getVehicleById(state.selectedVehicleId);
+      state.discountAmount = 0;
+      document.getElementById('visaFormView')?.classList.remove('hidden');
+      document.getElementById('visaSuccessView')?.classList.add('hidden');
+      document.getElementById('promoCodeInput').value = '';
+      document.getElementById('promoFeedback')?.classList.add('hidden');
+
+      document.getElementById('checkoutVehicleLabel').textContent = car.name;
+      refreshCheckoutTotals();
+      update3DCardPreview();
+      modal.classList.remove('hidden');
+    }
+
+    function closeVisaCheckout() {
+      const modal = document.getElementById('visaCheckoutModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function flip3DCard(shouldFlip) {
+      const inner = document.getElementById('visaCard3D');
+      if (inner) inner.classList.toggle('is-flipped', Boolean(shouldFlip));
+    }
+
+    function formatAndPreviewCardNumber() {
+      const input = document.getElementById('cardNumberInput');
+      if (!input) return;
+      const digits = input.value.replace(/\D/g, '').slice(0, 16);
+      const grouped = digits.match(/.{1,4}/g)?.join(' ') || '';
+      input.value = grouped;
+      update3DCardPreview();
+    }
+
+    function update3DCardPreview() {
+      const holder = (document.getElementById('cardHolderInput')?.value || 'HAZEM AMR').trim() || 'HAZEM AMR';
+      const rawNum = (document.getElementById('cardNumberInput')?.value || '').replace(/\D/g, '');
+      const expiry = document.getElementById('cardExpiryInput')?.value || '09/29';
+      const cvv = document.getElementById('cardCvvInput')?.value || '842';
+
+      const badge = document.getElementById('cardNetworkBadge');
+      if (badge) {
+        if (rawNum.startsWith('5')) badge.textContent = 'MASTERCARD';
+        else if (rawNum.startsWith('3')) badge.textContent = 'AMEX';
+        else badge.textContent = 'VISA';
+      }
+
+      const last4 = rawNum.slice(-4) || '8840';
+      const first4 = rawNum.slice(0, 4) || '4532';
+      document.getElementById('previewCardNumber').textContent = `${first4} •••• •••• ${last4}`;
+      document.getElementById('previewCardHolder').textContent = holder;
+      document.getElementById('previewCardExpiry').textContent = expiry || '09/29';
+      document.getElementById('previewCardCvv').textContent = cvv ? '•'.repeat(cvv.length) : '842';
+    }
+
+    function applyPromoCode() {
+      const code = (document.getElementById('promoCodeInput')?.value || '').trim().toUpperCase();
+      const feedback = document.getElementById('promoFeedback');
+      if (!feedback) return;
+
+      if (code === 'ELITE10') {
+        state.discountAmount = Math.round(state.checkoutTotal * 0.1);
+        feedback.textContent = `10% VIP discount applied (-$${state.discountAmount})`;
+        feedback.className = 'text-[11px] text-emerald-400 mt-1';
+        feedback.classList.remove('hidden');
+      } else {
+        state.discountAmount = 0;
+        feedback.textContent = 'Invalid code. Try ELITE10 for 10% off.';
+        feedback.className = 'text-[11px] text-amber-400 mt-1';
+        feedback.classList.remove('hidden');
+      }
+      refreshCheckoutTotals();
+    }
+
+    function refreshCheckoutTotals() {
+      const finalAmt = Math.max(50, state.checkoutTotal - state.discountAmount);
+      document.getElementById('checkoutDiscountLabel').textContent = state.discountAmount > 0 ? `-$${state.discountAmount}` : '$0';
+      document.getElementById('checkoutTotalLabel').textContent = `$${finalAmt.toLocaleString()}`;
+    }
+
+    function submitVisaPayment(event) {
+      event.preventDefault();
+      const car = getVehicleById(state.selectedVehicleId);
+      const guestName = (document.getElementById('cardHolderInput')?.value || 'HAZEM AMR').trim();
+      const finalAmt = Math.max(50, state.checkoutTotal - state.discountAmount);
+      const refCode = `ED-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      document.getElementById('passRefCode').textContent = refCode;
+      document.getElementById('passGuestName').textContent = guestName;
+      document.getElementById('passCarName').textContent = car.name;
+      document.getElementById('passTotalPaid').textContent = `$${finalAmt.toLocaleString()}`;
+
+      document.getElementById('visaFormView')?.classList.add('hidden');
+      document.getElementById('visaSuccessView')?.classList.remove('hidden');
+      showToast('Booking confirmed via 3D Visa');
+    }
+
+    function toggleConciergeChat(forceOpen) {
+      const drawer = document.getElementById('conciergeChatDrawer');
+      if (!drawer) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+    }
+
+    function appendChatBubble(text, sender = 'bot') {
+      const container = document.getElementById('chatMessages');
+      if (!container) return;
+      const div = document.createElement('div');
+      if (sender === 'user') {
+        div.className = 'p-2.5 rounded-xl bg-gold/20 border border-gold/40 text-cream ml-6 text-right';
+      } else {
+        div.className = 'p-2.5 rounded-xl bg-espresso/85 border border-gold/20 text-cream/95 mr-4 leading-relaxed';
+      }
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function replyFromConcierge(question) {
+      const q = question.toLowerCase();
+      if (q.includes('wedding') || q.includes('zaffa') || q.includes('فرح')) {
+        return 'Wedding Zaffa packages include uniformed driver, fresh floral styling or silk ribbons, and multi-stop routing from residence to salon, photo shoot, and venue.';
+      }
+      if (q.includes('deposit') || q.includes('self-drive') || q.includes('وديعة')) {
+        return 'For Self-Drive rentals in Cairo, you can choose a standard refundable security deposit hold or select Zero Deposit full VIP coverage in the vehicle details.';
+      }
+      if (q.includes('sahel') || q.includes('alex') || q.includes('محافظات')) {
+        return 'We run direct transfers and multi-day rentals to North Coast (Sahel / El Alamein), Alexandria, Ain Sokhna, Sharm El Sheikh, and Hurghada.';
+      }
+      return 'Your ELITE DRIVE concierge desk is active 24/7. Select any vehicle or open Visa Checkout to lock your rate.';
+    }
+
+    function sendQuickChat(text) {
+      appendChatBubble(text, 'user');
+      setTimeout(() => appendChatBubble(replyFromConcierge(text), 'bot'), 250);
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('chatInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendChatBubble(text, 'user');
+      setTimeout(() => appendChatBubble(replyFromConcierge(text), 'bot'), 250);
+    }
+
+    // Expose all inline-referenced handlers explicitly on window
+    window.toggleTheme = toggleTheme;
+    window.toggleLanguage = toggleLanguage;
+    window.toggleMobileMenu = toggleMobileMenu;
+    window.closeAllOverlays = closeAllOverlays;
+    window.setRentalMode = setRentalMode;
+    window.syncBookingFromBar = syncBookingFromBar;
+    window.handleHeroReserve = handleHeroReserve;
+    window.toggleAmenity = toggleAmenity;
+    window.filterFleet = filterFleet;
+    window.renderFleetGrid = renderFleetGrid;
+    window.quickBookVehicle = quickBookVehicle;
+    window.openVehicleDetail = openVehicleDetail;
+    window.closeVehicleDetail = closeVehicleDetail;
+    window.switchDetailAngle = switchDetailAngle;
+    window.changeDetailDays = changeDetailDays;
+    window.setDetailInsurance = setDetailInsurance;
+    window.recalcDetailTotal = recalcDetailTotal;
+    window.assignCurrentDetailToItinerary = assignCurrentDetailToItinerary;
+    window.proceedDetailToVisa = proceedDetailToVisa;
+    window.openVisaCheckout = openVisaCheckout;
+    window.closeVisaCheckout = closeVisaCheckout;
+    window.flip3DCard = flip3DCard;
+    window.formatAndPreviewCardNumber = formatAndPreviewCardNumber;
+    window.update3DCardPreview = update3DCardPreview;
+    window.applyPromoCode = applyPromoCode;
+    window.submitVisaPayment = submitVisaPayment;
+    window.toggleConciergeChat = toggleConciergeChat;
+    window.sendQuickChat = sendQuickChat;
+    window.handleChatSubmit = handleChatSubmit;
+
+    // Initialize UI on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFleetGrid();
+      renderAmenityChips();
+      syncBookingFromBar();
+      update3DCardPreview();
+    });
+  </script>
+</body>
+</html>
